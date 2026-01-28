@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+        }
+        
+        img {
+            width: 400px;
+            height: 400px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        
+        h4 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        #yesBtn {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+        }
+        
+        #yesBtn:hover {
+            background-color: #ff5252;
+            transform: scale(1.05);
+        }
+        
+        #noBtn {
+            background-color: #4ecdc4;
+            color: white;
+            padding: 15px 40px;
+        }
+        
+        #noBtn:hover {
+            background-color: #45b7aa;
+        }
+        
+        .fullscreen-img {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .fullscreen-img.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <img src="minon.gif" alt="minion">
+        <h4>Will u be my valentine?</h4>
+        <div class="button-container">
+            <button type="button" id="yesBtn">Yes</button>
+            <button type="button" id="noBtn">No</button>
+        </div>
+    </div>
+    <img src="ily.gif" alt="celebration" class="fullscreen-img" id="successImg">
+    
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        let yesScale = 1;
+        let noScale = 1;
+        
+        noBtn.addEventListener('click', function() {
+            yesScale += 0.2;
+            noScale -= 0.1;
+            
+            if (noScale < 0.3) {
+                noScale = 0.3;
+            }
+            
+            yesBtn.style.transform = `scale(${yesScale})`;
+            noBtn.style.transform = `scale(${noScale})`;
+        });
+        
+        yesBtn.addEventListener('click', function() {
+            const mainContainer = document.getElementById('mainContainer');
+            const successImg = document.getElementById('successImg');
+            
+            mainContainer.style.display = 'none';
+            successImg.classList.add('active');
+        });
+    </script>
+</body>
+</html>
